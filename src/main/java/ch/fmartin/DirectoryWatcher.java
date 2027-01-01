@@ -39,13 +39,13 @@ class DirectoryWatcher {
     private final Set<String> queuedFiles = ConcurrentHashMap.newKeySet();
 
     // is true when it has processed all existing files upon startup
-    private boolean initialized = false;
+    private volatile boolean initialized = false;
 
     // is true when it is watching file changes in the folder
-    private boolean watching = false;
+    private volatile boolean watching = false;
 
     // is true when it is currently reading the csv and writing it to the db
-    private boolean processing = false;
+    private volatile boolean processing = false;
 
     // indicates shutdown in progress; used to interrupt retry loops promptly
     private volatile boolean shuttingDown = false;
